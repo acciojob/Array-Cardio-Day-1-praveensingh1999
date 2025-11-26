@@ -56,13 +56,17 @@ export function reduce() {
 
 // 5. Sort the inventors by years lived and return the sorted array
 export function sortbylived() {
-
+return inventors.sort((a, b) => (b.passed - b.year) - (a.passed - a.year));
 }
 
 // 6. sort Exercise
 // Sort the people alphabetically by last name and return the sorted array
 export function sortByLastName() {
-
+return people.sort((a, b) => {
+        const [lastA] = a.split(', ');
+        const [lastB] = b.split(', ');
+        return lastA.localeCompare(lastB);
+    });
 }
 
 // 7. Reduce Exercise
@@ -71,4 +75,8 @@ const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bik
 
 export function reducedSum() {
     // Return an object containing transports as key and its number of occurances as the key's value
+return data.reduce((acc, transport) => {
+        acc[transport] = (acc[transport] || 0) + 1;
+        return acc;
+    }, {});
 }
